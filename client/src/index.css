@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --color-ss-blue: #00a3e0;
+  --color-ss-blue-dark: #003b5c;
+  --color-ss-blue-light: #33b8e8;
+  --color-ss-navy: #003b5c;
+  --color-ss-sky: #e6f7fc;
+  --color-ss-red: #e31e24;
+  --color-ss-grey: #475569;
+  --color-ss-grey-light: #f1f5f9;
+  --color-ss-gold: #b45309;
+  --color-ss-success: #059669;
+  --color-ss-warning: #d97706;
+  --color-ss-warning-bg: #fffbeb;
+  --color-ss-border: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #ffffff;
+  color: var(--color-ss-navy);
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 1.2s linear infinite;
+}
+
+.gradient-hero {
+  background: linear-gradient(135deg, #003b5c 0%, #0077a8 50%, #00a3e0 100%);
+}
+
+/* Accessible card — clear border, readable on white */
+.reward-card {
+  background: #ffffff;
+  border: 2px solid var(--color-ss-border);
+  box-shadow: 0 4px 24px rgba(0, 59, 92, 0.08);
+}
+
+/* Large touch-friendly primary button */
+.btn-primary {
+  background: var(--color-ss-blue-dark);
+  color: #ffffff;
+  font-weight: 700;
+  min-height: 3.25rem;
+  font-size: 1.0625rem;
+  border-radius: 0.875rem;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #005580;
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--color-ss-navy);
+  font-weight: 600;
+  min-height: 3rem;
+  font-size: 1rem;
+  border: 2px solid var(--color-ss-border);
+  border-radius: 0.875rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-ss-blue);
+  color: var(--color-ss-blue);
+}
+
+.coupon-box {
+  background: var(--color-ss-sky);
+  border: 2px dashed var(--color-ss-blue);
+  border-radius: 0.875rem;
+}
+
+.alert-warning {
+  background: var(--color-ss-warning-bg);
+  border: 2px solid #fcd34d;
+  border-radius: 0.875rem;
+}
+
+@keyframes loading-progress {
+  0% { width: 15%; margin-left: 0; }
+  50% { width: 70%; margin-left: 15%; }
+  100% { width: 15%; margin-left: 85%; }
+}
+
+.loading-bar {
+  animation: loading-progress 1.8s ease-in-out infinite;
+}
+
+.qr-frame {
+  border: 3px solid var(--color-ss-border);
+  box-shadow: 0 4px 20px rgba(0, 59, 92, 0.08);
+}
